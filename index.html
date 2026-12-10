@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-z/90JjvAb+wCQPdwWxGgj0uLZzMkEVH9A/RKPg0V/yc=' 'sha256-0Fh8nhuX9aGnwmGuyvG6DVa8b7DqVm67x+B2Qy1Wip4='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oVORUocvLNxBLLSMXgtcgYNUb+tO+o4gkFLQWXDy28o=' 'sha256-0Fh8nhuX9aGnwmGuyvG6DVa8b7DqVm67x+B2Qy1Wip4='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Portfolio de Scoth Donald Franck Gouife Dong, ingénieur en cybersécurité : SOC, SIEM, sécurité réseau, conformité NIS2.">
 <script>if(window.top!==window.self){window.top.location=window.self.location}</script>
@@ -128,14 +128,18 @@ nav .links a:hover,nav .links a:focus-visible{color:var(--ink)}
 .xp.ed article{border-left-color:var(--cy)}
 .xp.ed article:first-child{border-left-color:var(--red)}
 .tl{position:relative;margin-top:8px}
-.axis{display:grid;grid-template-columns:8em minmax(0,1fr);gap:16px}
+.axis{display:grid;grid-template-columns:17em minmax(0,1fr);gap:20px}
 .ticks{position:relative;height:24px;border-bottom:1px solid var(--line)}
 .ticks span{position:absolute;bottom:4px;transform:translateX(-50%);font-size:13px;color:var(--mute)}
-.row{display:grid;grid-template-columns:8em minmax(0,1fr);gap:16px;align-items:center;min-height:64px;border-bottom:1px solid var(--line)}
-.row>b{font:600 15px "Space Grotesk",sans-serif;color:var(--mute)}
-.track{position:relative;height:64px}
-.seg{position:absolute;top:12px;height:40px;border-radius:8px;padding:4px 8px;font-size:13px;line-height:1.25;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#04181b;font-weight:600}
-.seg small{display:block;font-weight:500;opacity:.8}
+.grp{font:600 14px "Space Grotesk",sans-serif;color:var(--mute);padding:14px 0 4px}
+.row{display:grid;grid-template-columns:17em minmax(0,1fr);gap:20px;align-items:center;min-height:52px;border-bottom:1px solid var(--line)}
+.row>div:first-child{line-height:1.3}
+.row b{display:block;font:600 15px "Space Grotesk",sans-serif}
+.row small{color:var(--mute);font-size:13px}
+.track{position:relative;height:52px;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/7 - 1px),var(--line) calc(100%/7 - 1px) calc(100%/7))}
+.seg{position:absolute;top:16px;height:20px;border-radius:6px;min-width:8px}
+.seg i{position:absolute;top:1px;left:calc(100% + 8px);white-space:nowrap;font-style:normal;font-size:13px;color:var(--ink)}
+.seg.end i{left:auto;right:calc(100% + 8px)}
 .edu{background:var(--cy)}
 .job{background:#9fe7c9}
 .list{display:none}
@@ -350,16 +354,16 @@ document.getElementById('ed').innerHTML=ed.map(e=>`<article><h3>${e.n}</h3><div 
 const y0=2013,y1=2027;
 const ev=[
   {r:"Formation",t:"edu",a:2013.7,b:2015.5,n:"DUT Réseaux et télécoms",w:"IUT Douala",p:"2013 – 2015"},
-  {r:"Formation",t:"edu",a:2015.7,b:2016.5,n:"Licence techno.",w:"IUT Douala",p:"2015 – 2016"},
+  {r:"Formation",t:"edu",a:2015.7,b:2016.5,n:"Licence technologique",w:"IUT Douala",p:"2015 – 2016"},
   {r:"Formation",t:"edu",a:2024.7,b:2026.6,n:"Master Cybersécurité & IA",w:"Ecole-IT Bruxelles",p:"2024 – 2026"},
   {r:"Expérience",t:"job",a:2016.75,b:2017.7,n:"Téléconseiller technique",w:"Intelcia, compte SFR · Douala",p:"oct. 2016 – sept. 2017"},
-  {r:"Expérience",t:"job",a:2017.92,b:2018.45,n:"Stage",w:"Premier Médical · Douala",p:"déc. 2017 – juin 2018"},
-  {r:"Expérience",t:"job",a:2018.83,b:2019.45,n:"Stage",w:"TKM Gescreen · Douala",p:"nov. 2018 – juin 2019"},
+  {r:"Expérience",t:"job",a:2017.92,b:2018.45,n:"Stage professionnel",w:"Premier Médical · Douala",p:"déc. 2017 – juin 2018"},
+  {r:"Expérience",t:"job",a:2018.83,b:2019.45,n:"Stage professionnel",w:"TKM Gescreen · Douala",p:"nov. 2018 – juin 2019"},
   {r:"Expérience",t:"job",a:2019.58,b:2023.8,n:"Informaticien",w:"LEED Hospitality · Yaoundé",p:"août 2019 – oct. 2023"}
 ];
 const pct=v=>((v-y0)/(y1-y0)*100).toFixed(2);
 let ticks='';for(let y=y0;y<=y1;y+=2)ticks+=`<span style="left:${pct(y)}%">${y}</span>`;
-const rows=["Formation","Expérience"].map(r=>`<div class="row"><b>${r}</b><div class="track">${ev.filter(e=>e.r===r).map(e=>`<div class="seg ${e.t}" style="left:${pct(e.a)}%;width:${(pct(e.b)-pct(e.a)).toFixed(2)}%" title="${e.n} · ${e.w} · ${e.p}">${e.n}<small>${e.w}</small></div>`).join('')}</div></div>`).join('');
+const rows=[["Formation","edu"],["Expérience","job"]].map(([g,t])=>`<div class="grp">${g}</div>`+ev.filter(e=>e.t===t).sort((a,b)=>a.a-b.a).map(e=>`<div class="row"><div><b>${e.n}</b><small>${e.w}</small></div><div class="track"><div class="seg ${e.t}${e.b>2022?' end':''}" style="left:${pct(e.a)}%;width:${(pct(e.b)-pct(e.a)).toFixed(2)}%"><i>${e.p}</i></div></div></div>`).join('')).join('');
 document.getElementById('tl').innerHTML=`<div class="axis"><span></span><div class="ticks">${ticks}</div></div>${rows}`;
 
 const s=document.getElementById('pipe');

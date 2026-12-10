@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-z/90JjvAb+wCQPdwWxGgj0uLZzMkEVH9A/RKPg0V/yc=' 'sha256-0Fh8nhuX9aGnwmGuyvG6DVa8b7DqVm67x+B2Qy1Wip4='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Portfolio de Scoth Donald Franck Gouife Dong, ingénieur en cybersécurité : SOC, SIEM, sécurité réseau, conformité NIS2.">
+<script>if(window.top!==window.self){window.top.location=window.self.location}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio de Scoth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, a personal site for recruiters: calm, precise, confident
+   IDEA a SOC supervision console: the page reads like the analyst's own monitoring screen
+   PICTURE the SIEM pipeline of his Master thesis, drawn large, an SSH brute-force travelling to a Kibana alert
+   COLOUR fixed night palette: deep blue-green ground, pale ink, detection cyan, alert coral
+   TYPE Space Grotesk display + Inter text, JetBrains Mono only inside the console drawing
+   LAYOUT laptop: name across the top, profile and actions right, picture full width beneath; phone: stacked, pipeline vertical */
+:root{color-scheme:dark;--bg:#0a1216;--bg2:#0e1a20;--panel:#122229;--line:#1e343d;--ink:#e7f1f3;--mute:#93abb3;--cy:#4fd8e0;--cyd:#173d44;--co:#ff3347;--cod:#45141b;--red:#ff3347}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--cy)}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:12px}
+h3{font-size:21px}
+p{margin:0 0 12px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.lead{color:var(--mute);max-width:62ch;margin-bottom:28px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);box-shadow:inset 0 2px 0 var(--red)}
+nav .wrap{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.logo{font:700 18px "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px var(--cod);animation:pulse 2.4s ease-in-out infinite}
+.atk{animation:dash .9s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-22}}
+@keyframes pulse{50%{box-shadow:0 0 0 7px transparent}}
+nav .links{display:flex;gap:4px 18px;flex-wrap:wrap}
+nav .links a{color:var(--mute);text-decoration:none;font-size:15px;padding:8px 0}
+nav .links a:hover,nav .links a:focus-visible{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 56px;align-items:end;margin-bottom:32px}
+.hero h1{font-size:clamp(40px,5.6vw,72px)}
+.role{font:600 clamp(19px,2vw,24px) "Space Grotesk",sans-serif;color:var(--cy);margin-top:16px}
+.hero p{color:var(--mute)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--panel)}
+.btn.main{background:var(--cy);color:#04181b;border-color:var(--cy)}
+.btn:hover{border-color:var(--red)}
+.btn.main:hover{background:#7ae6ec}
+.chips span:hover{border-color:var(--red)}
+.role b{color:var(--red);font-weight:600}
+.stats strong{color:var(--ink)}
+.stats div:first-child strong{color:var(--red)}
+#contact{background:linear-gradient(120deg,var(--bg2) 55%,color-mix(in srgb,var(--red) 14%,var(--bg2)))}
+.be{position:absolute;top:0;bottom:0;width:2px;background:var(--red)}
+.be span{position:absolute;bottom:-26px;right:6px;white-space:nowrap;font-size:13px;font-weight:600;color:var(--red)}
+.list li.mk time,.list li.mk b{color:var(--red)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+.console{background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
+.bar b{color:var(--ink);font-weight:600}
+.live{display:inline-flex;align-items:center;gap:8px;margin-left:auto;color:var(--co)}
+.live:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--co)}
+.fig{position:relative;height:380px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:500 13px "JetBrains Mono",monospace;fill:var(--ink)}
+.fig .sub{fill:var(--mute);font-size:12px}
+.cap{padding:12px 18px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.stats div{background:var(--bg2);padding:16px 18px}
+.stats strong{display:block;font:600 24px "Space Grotesk",sans-serif}
+.stats span{font-size:14px;color:var(--mute)}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.layers{border-top:1px solid var(--line)}
+.layer{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px 32px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.layer h3{font-size:19px;display:flex;gap:12px;align-items:center}
+.layer h3 i{flex:none;width:12px;height:12px;border-radius:3px;background:var(--c,var(--cy))}
+.layer p{color:var(--mute);font-size:15px;margin:4px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:6px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:15px;white-space:nowrap}
+.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,2.4vw,32px);display:flex;flex-direction:column;gap:14px}
+.tag{font-size:14px;color:var(--mute)}
+.card ul{margin:0;padding-left:20px;color:var(--mute)}
+.card li{margin-bottom:6px}
+.det{display:grid;gap:10px;margin-top:auto}
+.det div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);font-size:15px}
+.det em{font-style:normal;color:var(--co);font-weight:600;white-space:nowrap}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--co);box-shadow:0 0 0 4px var(--cod)}
+.ow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:auto}
+.ow div{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px;color:var(--mute);line-height:1.3}
+.ow b{display:block;color:var(--cy);font:600 14px "Space Grotesk",sans-serif}
+.wide{grid-column:1/-1}
+.steps{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:12px;counter-reset:st}
+.steps li{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 52px;font-size:15px;color:var(--mute);counter-increment:st}
+.steps li:before{content:counter(st);position:absolute;left:14px;top:14px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--cyd);color:var(--cy);font:600 14px "Space Grotesk",sans-serif}
+.steps li:last-child:before{background:var(--cod);color:var(--red)}
+.steps b{display:block;color:var(--ink);margin-bottom:2px}
+.gh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.repo{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:14px;background:var(--panel);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.repo:hover{border-color:var(--red)}
+.repo b{font:600 18px "Space Grotesk",sans-serif;overflow-wrap:anywhere}
+.repo p{color:var(--mute);font-size:15px;margin:0}
+.repo small{display:flex;gap:14px;color:var(--mute);font-size:13px;margin-top:auto}
+.repo small i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--lc,#93abb3)}
+.ghh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:48px}
+.ghh h3{font-size:26px}
+@media(max-width:900px){.gh{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.gh{grid-template-columns:minmax(0,1fr)}}
+.xp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.xp article{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;border-left:3px solid #9fe7c9}
+.xp article:first-child{border-left-color:var(--red)}
+.xp h3{font-size:20px}
+.xp .w{color:var(--cy);font-weight:600;font-size:15px;margin:6px 0 2px}
+.xp time{display:block;color:var(--mute);font-size:14px;margin-bottom:10px}
+.xp ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
+.xp li{margin-bottom:4px}
+@media(max-width:760px){.xp{grid-template-columns:minmax(0,1fr)}}
+.permis{display:flex;align-items:center;gap:14px;margin-top:auto;padding:12px 16px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}
+.permis svg{flex:none}
+.permis b{display:block;font:600 17px "Space Grotesk",sans-serif}
+.permis span{color:var(--mute);font-size:14px}
+.sh{font-size:24px;margin-top:36px}
+.sh+.xp{margin-top:14px}
+.xp.ed article{border-left-color:var(--cy)}
+.xp.ed article:first-child{border-left-color:var(--red)}
+.tl{position:relative;margin-top:8px}
+.axis{display:grid;grid-template-columns:8em minmax(0,1fr);gap:16px}
+.ticks{position:relative;height:24px;border-bottom:1px solid var(--line)}
+.ticks span{position:absolute;bottom:4px;transform:translateX(-50%);font-size:13px;color:var(--mute)}
+.row{display:grid;grid-template-columns:8em minmax(0,1fr);gap:16px;align-items:center;min-height:64px;border-bottom:1px solid var(--line)}
+.row>b{font:600 15px "Space Grotesk",sans-serif;color:var(--mute)}
+.track{position:relative;height:64px}
+.seg{position:absolute;top:12px;height:40px;border-radius:8px;padding:4px 8px;font-size:13px;line-height:1.25;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#04181b;font-weight:600}
+.seg small{display:block;font-weight:500;opacity:.8}
+.edu{background:var(--cy)}
+.job{background:#9fe7c9}
+.list{display:none}
+.list li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.list time{color:var(--cy);font-size:14px;white-space:nowrap}
+.list span{color:var(--mute);font-size:14px;display:block}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.three .card p,.three .card li{font-size:15px}
+.meter{height:8px;border-radius:99px;background:var(--bg2);overflow:hidden;margin:6px 0 12px}
+.meter i{display:block;height:100%;background:var(--cy);border-radius:99px}
+.lang{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.lang span{color:var(--mute)}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.contact h2{font-size:clamp(32px,4.4vw,52px)}
+.ways{display:grid;gap:10px}
+.ways a,.ways div{display:grid;grid-template-columns:24px minmax(0,1fr);gap:14px;align-items:center;padding:16px 18px;border-radius:12px;background:var(--panel);border:1px solid var(--line);text-decoration:none;color:var(--ink);overflow-wrap:anywhere}
+.ways a:hover{border-color:var(--cy)}
+.ib{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--panel);border:1px solid var(--line);color:var(--ink)}
+.ib .ic{width:24px;height:24px;color:var(--ink)}
+.ib:hover{border-color:var(--red)}
+.ib:hover .ic{color:var(--red)}
+.ib.main{background:var(--cy);border-color:var(--cy)}
+.ib.main .ic{color:#04181b}
+.ib:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+.ic{width:22px;height:22px;color:var(--cy)}
+.ways a:hover .ic{color:var(--red)}
+footer{padding:24px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media(max-width:900px){.hero,.contact{grid-template-columns:minmax(0,1fr)}.three{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.three .card:last-child{grid-column:1/-1}}
+@media(max-width:760px){.proj,.three{grid-template-columns:minmax(0,1fr)}.layer{grid-template-columns:minmax(0,1fr)}.tl{display:none}.list{display:block;list-style:none;padding:0;margin:0}.ow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.fig{height:560px}nav .links{width:100%;gap:4px 14px}nav .links a{font-size:14px}.ways a,.ways div{padding:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.logo i{animation:none}.atk{animation:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i></i>S. Gouife Dong</a>
+  <div class="links"><a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#formation">Formation</a><a href="#contact">Contact</a></div>
+</div></nav>
+
+<header class="band" id="top"><div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Scoth Donald Franck Gouife Dong</h1>
+      <div class="role">Ingénieur en cybersécurité · <b>Bruxelles</b></div>
+    </div>
+    <div>
+      <p>Diplômé d'un Master Expert en Système Informatique, spécialité Cybersécurité &amp; IA, j'aide les organisations à détecter les menaces et à protéger leur système d'information. Je mets en place des SOC open-source (Wazuh, Elastic), je sécurise les réseaux (pare-feu, VLAN/ACL, IDS/IPS) et j'audite les applications web selon l'OWASP Top 10, en m'appuyant sur EBIOS Risk Manager et les exigences NIS2, RGPD et ISO 27001. Mon parcours en réseaux, télécoms et support informatique me donne une vision concrète du terrain.</p>
+      <div class="cta"><a class="ib main" href="#contact" aria-label="Me contacter" title="Me contacter"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a><a class="ib" href="https://www.linkedin.com/in/scoth-donald-franck-gouif%C3%A9-dong-512794163" aria-label="LinkedIn" title="LinkedIn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4" fill="currentColor"/><circle cx="8" cy="7.6" r="1.6" fill="var(--panel)"/><path d="M6.6 10.2h2.8V18H6.6zM11.2 10.2h2.7v1.1c.4-.7 1.3-1.3 2.6-1.3 2.4 0 2.9 1.5 2.9 3.6V18h-2.8v-3.9c0-.9-.1-2-1.3-2s-1.4.9-1.4 1.9v4h-2.7z" fill="var(--panel)"/></svg></a><a class="ib" href="https://github.com/scotty-lord" aria-label="GitHub" title="GitHub"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a><a class="ib" href="#projets" aria-label="Voir les projets" title="Voir les projets"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 015.5 5H10l2 2.2h6.5A2.5 2.5 0 0121 9.7v7.8a2.5 2.5 0 01-2.5 2.5h-13A2.5 2.5 0 013 17.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a></div>
+    </div>
+  </div>
+  <div class="console" aria-label="Schéma de la chaîne SIEM">
+    <div class="bar"><b>SOC open-source · PME · OVHcloud</b><span>Wazuh → Filebeat → Logstash → Elasticsearch → Kibana</span><span class="live">Scénario : force brute SSH</span></div>
+    <div class="fig" id="fig"><svg id="pipe" role="img" aria-label="Une attaque par force brute SSH vise un serveur, l'agent Wazuh remonte les journaux à travers Filebeat, Logstash et Elasticsearch jusqu'à une alerte dans Kibana."></svg></div>
+    <div class="stats">
+      <div><strong>SOC complet</strong><span>déployé sur OVHcloud, aligné sur NIS2</span></div>
+      <div><strong>OWASP Top 10</strong><span>audit web et rapport de remédiation</span></div>
+      <div><strong>CCNA</strong><span>formation complétée, certification en cours</span></div>
+      <div><strong>2016 →</strong><span>premières missions IT et réseau</span></div>
+    </div>
+  </div>
+</div></header>
+
+<section class="band alt" id="competences"><div class="wrap">
+  <h2>Une défense pensée en couches</h2>
+  <p class="lead">Mes compétences suivent le chemin d'une attaque : de l'application exposée jusqu'à la détection dans le SOC, en passant par le réseau, les systèmes et l'infrastructure cloud.</p>
+  <div class="layers" id="layers"></div>
+</div></section>
+
+<section class="band" id="projets"><div class="wrap">
+  <h2>Projets de sécurité</h2>
+  <p class="lead">Des projets menés pendant le Master à Ecole-IT Bruxelles et sur le terrain, de la conception à la mise en production.</p>
+  <div class="proj">
+    <article class="card">
+      <span class="tag">Mémoire de Master · Ecole-IT Bruxelles</span>
+      <h3>SOC open-source pour PME</h3>
+      <ul>
+        <li>Conception et déploiement d'un SOC open-source sur OVHcloud pour une PME, aligné sur la directive NIS2.</li>
+        <li>Chaîne SIEM complète : Wazuh, Filebeat, Logstash, Elasticsearch, Kibana.</li>
+        <li>Scénarios de détection validés, avec mesure du temps moyen de détection (MTTD).</li>
+      </ul>
+      <div class="det">
+        <div><i class="dot"></i>Force brute SSH sur un serveur exposé<em>détecté</em></div>
+        <div><i class="dot"></i>Exfiltration repérée par l'intégrité des fichiers (FIM)<em>détecté</em></div>
+      </div>
+    </article>
+    <article class="card">
+      <span class="tag">Projet de Master · Ecole-IT Bruxelles</span>
+      <h3>Audit de sécurité du site « Les Ménestriers »</h3>
+      <ul>
+        <li>Audit complet d'un site WordPress selon les dix catégories de l'OWASP Top 10.</li>
+        <li>Mise en place du HTTPS (SSL/TLS) pour chiffrer les communications.</li>
+        <li>Rapport de remédiation : risques identifiés et mesures correctives.</li>
+      </ul>
+      <div class="ow" id="ow"></div>
+    </article>
+    <article class="card wide">
+      <span class="tag">Infrastructure · administration système et réseau</span>
+      <h3>Mise en place et configuration d'un serveur</h3>
+      <p style="color:var(--mute);margin:0">Déploiement d'un serveur de bout en bout, de l'installation à la mise sous supervision, en appliquant les bonnes pratiques de sécurité à chaque étape.</p>
+      <ol class="steps">
+        <li><b>Préparation</b>Analyse du besoin, choix du matériel ou de la VM, plan d'adressage.</li>
+        <li><b>Installation de l'OS</b>Installation Linux, partitionnement, mises à jour du système.</li>
+        <li><b>Durcissement</b>Comptes et droits, accès SSH par clé, désactivation des services inutiles.</li>
+        <li><b>Réseau et pare-feu</b>Adressage, VLAN et ACL, ouverture des seuls ports nécessaires.</li>
+        <li><b>Services</b>Installation et configuration des services (web, base de données).</li>
+        <li><b>Chiffrement</b>Mise en place du HTTPS avec certificat SSL/TLS.</li>
+        <li><b>Sauvegarde</b>Politique de sauvegarde et test de restauration.</li>
+        <li><b>Supervision</b>Agent Wazuh, remontée des journaux et alertes vers le SOC.</li>
+      </ol>
+    </article>
+  </div>
+  <div class="ghh"><h3>Sur GitHub</h3><a href="https://github.com/scotty-lord">Voir tout sur github.com/scotty-lord</a></div>
+  <div class="gh" id="gh"></div>
+</div></section>
+
+<section class="band alt" id="parcours"><div class="wrap">
+  <h2>Parcours, de Douala à Bruxelles</h2>
+  <p class="lead">Une base solide en réseaux et télécoms, sept ans d'expérience terrain au Cameroun, puis une spécialisation en cybersécurité en Belgique.</p>
+  <div class="tl" id="tl"></div>
+  <h3 class="sh">Expériences</h3>
+  <div class="xp" id="xp"></div>
+  <h3 class="sh">Formations</h3>
+  <div class="xp ed" id="ed"></div>
+</div></section>
+
+<section class="band" id="formation"><div class="wrap">
+  <h2>Formation, certification et langues</h2>
+  <div class="three" style="margin-top:24px">
+    <div class="card">
+      <h3>Diplômes</h3>
+      <ul>
+        <li><b>Master Expert en Système Informatique</b>, Cybersécurité &amp; IA, Ecole-IT Bruxelles (RNCP 37178), 2024–2026. Cybersécurité, pentesting, cloud, DevSecOps, Agile, NoSQL, NIS2.</li>
+        <li><b>Licence technologique</b>, ingénieur des travaux en informatique, génie réseaux et télécoms, IUT Douala, 2016.</li>
+        <li><b>DUT Génie réseaux et télécommunications</b>, IUT Douala, 2013–2015.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Certification</h3>
+      <p><b>CCNA</b>, Cisco Certified Network Associate.</p>
+      <p style="color:var(--mute)">Formation complétée, examen de certification en cours.</p>
+      <h3 style="margin-top:8px">Au-delà du clavier</h3>
+      <p style="color:var(--mute)">Veille technologique, musique, jeux vidéo, voyage et lecture. Billard, basket, football et fitness. Bénévole dans une association.</p>
+      <div class="permis"><svg viewBox="0 0 64 28" width="64" height="28" aria-hidden="true"><path d="M4 19c0-3 1.5-4.5 5-5.2l9-1.6 7.5-5.2c1.2-.8 2.6-1.2 4-1.2h10c1.6 0 3.1.6 4.3 1.6l5.2 4.6 7 1.1c2.3.4 4 2.3 4 4.6V20c0 1.1-.9 2-2 2H6c-1.1 0-2-.9-2-2z" fill="#1e343d" stroke="#4fd8e0" stroke-width="1.5" stroke-linejoin="round"/><path d="M21 12.4l6-4.2c.8-.5 1.7-.8 2.6-.8H33v5zM35.5 7.4h4.6c1 0 2 .4 2.7 1l3.6 3.2-10.9.8z" fill="#0a1216" stroke="#4fd8e0" stroke-width="1"/><path d="M4.5 16.5h5M58 15.5h3" stroke="#ff3347" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="22" r="5" fill="#0a1216" stroke="#e7f1f3" stroke-width="2"/><circle cx="16" cy="22" r="1.8" fill="#e7f1f3"/><circle cx="49" cy="22" r="5" fill="#0a1216" stroke="#e7f1f3" stroke-width="2"/><circle cx="49" cy="22" r="1.8" fill="#e7f1f3"/></svg><div><b>Permis de conduire</b><span>Permis B</span></div></div>
+    </div>
+    <div class="card">
+      <h3>Langues</h3>
+      <div><div class="lang"><b>Français</b><span>langue maternelle</span></div><div class="meter"><i style="width:100%"></i></div></div>
+      <div><div class="lang"><b>Anglais</b><span>professionnel, B2</span></div><div class="meter"><i style="width:70%"></i></div></div>
+      <div><div class="lang"><b>Néerlandais</b><span>débutant</span></div><div class="meter"><i style="width:15%"></i></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="contact"><div class="wrap contact">
+  <div>
+    <h2>Construisons ensemble une sécurité qui tient la route</h2>
+    <p class="lead" style="margin-top:12px">Disponible pour un poste d'ingénieur en cybersécurité, d'analyste SOC ou d'ingénieur sécurité réseau, et pour toute mission qui demande un informaticien compétent.</p>
+  </div>
+  <div class="ways">
+    <a href="mailto:yongscotty@gmail.com" aria-label="E-mail"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>yongscotty@gmail.com</a>
+    <a href="https://www.linkedin.com/in/scoth-donald-franck-gouif%C3%A9-dong-512794163" aria-label="LinkedIn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="4" fill="currentColor"/><circle cx="8" cy="7.6" r="1.6" fill="var(--panel)"/><path d="M6.6 10.2h2.8V18H6.6zM11.2 10.2h2.7v1.1c.4-.7 1.3-1.3 2.6-1.3 2.4 0 2.9 1.5 2.9 3.6V18h-2.8v-3.9c0-.9-.1-2-1.3-2s-1.4.9-1.4 1.9v4h-2.7z" fill="var(--panel)"/></svg>scoth-donald-franck-gouifé-dong</a>
+    <a href="https://github.com/scotty-lord" aria-label="GitHub"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>github.com/scotty-lord</a>
+    <div aria-label="Localisation"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0113 0c0 5-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3" fill="currentColor"/></svg>Bruxelles, Belgique</div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">© 2026 Scoth Donald Franck Gouife Dong · Ingénieur en cybersécurité</div></footer>
+
+<script>
+{
+const layers=[
+  {n:"Sécurité applicative",d:"Analyse de vulnérabilités, audits et rapports de remédiation.",c:"#ff8a5c",k:["OWASP Top 10","Audit de sécurité","Rapports de remédiation","HTTPS / TLS"]},
+  {n:"Conformité et gestion des risques",d:"Cadres réglementaires, normes et analyse de risques.",c:"#ff3347",k:["NIS2","RGPD","ISO 27001","EBIOS Risk Manager"]},
+  {n:"Sécurité réseau",d:"Filtrage, segmentation et détection d'intrusion.",c:"#ff9f6b",k:["Cisco ASA","VLAN / ACL","IDS / IPS","WAF","Wireshark","Nmap"]},
+  {n:"SIEM et SOC",d:"Collecte, corrélation et détection d'incidents.",c:"#4fd8e0",k:["Wazuh","Elasticsearch","Logstash","Kibana","Filebeat","Détection d'incidents"]},
+  {n:"Réseaux",d:"Le socle de mon parcours technique.",c:"#7fb8ff",k:["LAN / WAN","Routage et commutation","VLAN","Dépannage réseau"]},
+  {n:"Systèmes et virtualisation",d:"Administration au quotidien.",c:"#b49cff",k:["Windows","Linux","VMware"]},
+  {n:"Cloud et DevOps",d:"Infrastructure automatisée et conteneurisée.",c:"#9fe7c9",k:["Docker","AWS","Kubernetes","Ansible","Terraform","OVHcloud"]},
+  {n:"Développement et données",d:"Scripts, outils et applications web.",c:"#e2e98a",k:["Python","PHP","Node.js","C","Laravel","SQL","MongoDB","Office 365","ERP"]}
+];
+document.getElementById('layers').innerHTML=layers.map(l=>`<div class="layer" style="--c:${l.c}"><div><h3><i></i>${l.n}</h3><p>${l.d}</p></div><div class="chips">${l.k.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+
+const ow=[["A01","Contrôle d'accès"],["A02","Cryptographie"],["A03","Injection"],["A04","Conception"],["A05","Configuration"],["A06","Composants"],["A07","Authentification"],["A08","Intégrité"],["A09","Journalisation"],["A10","SSRF"]];
+document.getElementById('ow').innerHTML=ow.map(o=>`<div><b>${o[0]}</b>${o[1]}</div>`).join('');
+
+const repos=[
+  {n:"super_calculator",d:"Super calculatrice.",l:"Go",c:"#00add8",y:"2025"},
+  {n:"mon-projet-node",d:"Exercice d'apprentissage Node.js.",l:"JavaScript",c:"#f1e05a",y:"2025"},
+  {n:"Tableau-interactif",d:"Tableau de bord interactif.",l:"",c:"",y:"2024"},
+  {n:"Jambo",d:"Jeu de dés réalisé à Ecole-IT.",l:"PHP",c:"#8892bf",y:"2024"},
+  {n:"my-app",d:"Application de test DevOps.",l:"JavaScript",c:"#f1e05a",y:"2024"},
+  {n:"MFJ",d:"Projet personnel.",l:"",c:"",y:"2024"}
+];
+document.getElementById('gh').innerHTML=repos.map(r=>`<a class="repo" href="https://github.com/scotty-lord/${r.n}"><b>${r.n}</b><p>${r.d}</p><small>${r.l?`<span style="--lc:${r.c}"><i></i>${r.l}</span>`:''}<span>mis à jour en ${r.y}</span></small></a>`).join('');
+
+const xp=[
+  {n:"Informaticien",w:"LEED Hospitality · Yaoundé, Cameroun",p:"Août 2019 – octobre 2023",b:["Création et administration des sites web de l'entreprise, administration des ERP.","Support technique aux employés et clients : diagnostic et résolution des incidents.","Configuration, administration et maintenance du réseau informatique."]},
+  {n:"Stage professionnel",w:"TKM Gescreen Sarl · Douala, Cameroun",p:"Novembre 2018 – juin 2019",b:["Évaluation et recherche de solutions aux problèmes rencontrés par les clients.","Maintenance du réseau informatique."]},
+  {n:"Stage professionnel",w:"Premier Médical Sarl · Douala, Cameroun",p:"Décembre 2017 – juin 2018",b:["Résolution des problèmes logiciels des employés.","Détection et réparation des problèmes matériels."]},
+  {n:"Téléconseiller technique (compte SFR)",w:"Intelcia · Douala, Cameroun",p:"Octobre 2016 – septembre 2017",b:["Détection et résolution des difficultés rencontrées par les clients.","Résolution des problèmes de connexion des utilisateurs.","Proposition de solutions pour améliorer la qualité du service."]}
+];
+document.getElementById('xp').innerHTML=xp.map(e=>`<article><h3>${e.n}</h3><div class="w">${e.w}</div><time>${e.p}</time><ul>${e.b.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+
+const ed=[
+  {n:"Master Expert en Système Informatique",w:"Ecole-IT · Bruxelles, Belgique",p:"2024 – 2026 · RNCP 37178",b:["Spécialité Cybersécurité & IA.","Cours : cybersécurité, pentesting, cloud, DevSecOps, Agile, NoSQL, NIS2."]},
+  {n:"Licence technologique",w:"Institut Universitaire des Technologies · Douala, Cameroun",p:"2015 – 2016",b:["Ingénieur des travaux en informatique.","Génie réseaux et télécoms."]},
+  {n:"DUT Génie réseaux et télécommunications",w:"Institut Universitaire des Technologies · Douala, Cameroun",p:"2013 – 2015",b:[]},
+  {n:"Baccalauréat série D",w:"Lycée Bilingue de Bafoussam · Cameroun",p:"2013",b:[]}
+];
+document.getElementById('ed').innerHTML=ed.map(e=>`<article><h3>${e.n}</h3><div class="w">${e.w}</div><time>${e.p}</time>${e.b.length?`<ul>${e.b.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</article>`).join('');
+
+const y0=2013,y1=2027;
+const ev=[
+  {r:"Formation",t:"edu",a:2013.7,b:2015.5,n:"DUT Réseaux et télécoms",w:"IUT Douala",p:"2013 – 2015"},
+  {r:"Formation",t:"edu",a:2015.7,b:2016.5,n:"Licence techno.",w:"IUT Douala",p:"2015 – 2016"},
+  {r:"Formation",t:"edu",a:2024.7,b:2026.6,n:"Master Cybersécurité & IA",w:"Ecole-IT Bruxelles",p:"2024 – 2026"},
+  {r:"Expérience",t:"job",a:2016.75,b:2017.7,n:"Téléconseiller technique",w:"Intelcia, compte SFR · Douala",p:"oct. 2016 – sept. 2017"},
+  {r:"Expérience",t:"job",a:2017.92,b:2018.45,n:"Stage",w:"Premier Médical · Douala",p:"déc. 2017 – juin 2018"},
+  {r:"Expérience",t:"job",a:2018.83,b:2019.45,n:"Stage",w:"TKM Gescreen · Douala",p:"nov. 2018 – juin 2019"},
+  {r:"Expérience",t:"job",a:2019.58,b:2023.8,n:"Informaticien",w:"LEED Hospitality · Yaoundé",p:"août 2019 – oct. 2023"}
+];
+const pct=v=>((v-y0)/(y1-y0)*100).toFixed(2);
+let ticks='';for(let y=y0;y<=y1;y+=2)ticks+=`<span style="left:${pct(y)}%">${y}</span>`;
+const rows=["Formation","Expérience"].map(r=>`<div class="row"><b>${r}</b><div class="track">${ev.filter(e=>e.r===r).map(e=>`<div class="seg ${e.t}" style="left:${pct(e.a)}%;width:${(pct(e.b)-pct(e.a)).toFixed(2)}%" title="${e.n} · ${e.w} · ${e.p}">${e.n}<small>${e.w}</small></div>`).join('')}</div></div>`).join('');
+document.getElementById('tl').innerHTML=`<div class="axis"><span></span><div class="ticks">${ticks}</div></div>${rows}`;
+
+const s=document.getElementById('pipe');
+const st=[["Serveur PME","agent Wazuh"],["Wazuh","manager · règles"],["Filebeat","expédition"],["Logstash","normalisation"],["Elasticsearch","indexation"],["Kibana","alerte"]];
+let pts=[],tok=null,halo=null,nbs=[],alrt=null,t0=performance.now();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const vert=W<600;
+  let g='<defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#16282f" stroke-width="1"/></pattern><linearGradient id="nd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18303a"/><stop offset="1" stop-color="#0f1f26"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#grid)"/>';
+  pts=[];
+  const bw=vert?Math.min(W-150,220):Math.min(150,(W-80)/6.6),bh=vert?52:64;
+  if(vert){
+    const top=110,step=(H-top-50)/5;
+    st.forEach((_,i)=>pts.push([W-24-bw/2,top+i*step]));
+  }else{
+    const left=40+bw/2,step=(W-80-bw)/5;
+    st.forEach((_,i)=>pts.push([left+i*step,H*0.6]));
+  }
+  // cloud (OVHcloud) behind the SOC stations
+  {const a=pts[1],b=pts[4];
+   const x0=(vert?a[0]:a[0])-bw/2-(vert?14:12),x1=b[0]+bw/2+(vert?14:12);
+   const y0c=a[1]-bh/2-(vert?30:40),y1c=b[1]+bh/2+(vert?16:72);
+   const cw=x1-x0,n=Math.max(3,Math.round(cw/70)),r=Math.min(34,cw/n*0.7);
+   let c=`<g fill="#0f2730"><rect x="${x0}" y="${y0c}" width="${cw}" height="${y1c-y0c}" rx="28"/>`;
+   for(let k=0;k<n;k++){const cx=x0+r+(cw-2*r)*(n===1?0.5:k/(n-1));c+=`<circle cx="${cx}" cy="${y0c+4}" r="${r*(k%2?0.8:1)}"/>`}
+   c+=`</g><text x="${x0+16}" y="${y0c+18}" fill="#4fd8e0" style="font-weight:600">OVHcloud</text>`;
+   g+=c;}
+  // attacker
+  const ax=vert?W-24-bw/2:pts[0][0],ay=vert?36:H*0.16;
+  const ap=vert?[ax,pts[0][1]-bh/2]:[pts[0][0],pts[0][1]-bh/2];
+  g+=`<path d="M${ax} ${ay+16} L${ap[0]} ${ap[1]}" stroke="#ff3347" stroke-width="2" stroke-dasharray="5 6" fill="none" class="atk"/>`;
+  g+=`<g><circle cx="${ax}" cy="${ay}" r="16" fill="#45141b" stroke="#ff3347" stroke-width="2"/><path d="M${ax-6} ${ay-4}h12M${ax-6} ${ay+4}h12" stroke="#ff3347" stroke-width="2"/></g>`;
+  g+=`<text x="${vert?ax-26:ax+26}" y="${ay+4}" text-anchor="${vert?'end':'start'}" fill="#ff3347">ssh root@… ×200</text>`;
+  // links
+  for(let i=0;i<pts.length-1;i++){const[a,b]=[pts[i],pts[i+1]];g+=vert?`<path d="M${a[0]} ${a[1]+bh/2} V${b[1]-bh/2}" stroke="#2a4a55" stroke-width="3"/>`:`<path d="M${a[0]+bw/2} ${a[1]} H${b[0]-bw/2}" stroke="#2a4a55" stroke-width="3"/>`}
+  // nodes
+  st.forEach((n,i)=>{const[x,y]=pts[i];const last=i===st.length-1,first=i===0;const c=last?'#ff3347':first?'#93abb3':'#4fd8e0';
+    g+=`<rect x="${x-bw/2+3}" y="${y-bh/2+5}" width="${bw}" height="${bh}" rx="12" fill="#050b0e" opacity=".6"/>`;
+    g+=`<rect x="${x-bw/2}" y="${y-bh/2}" width="${bw}" height="${bh}" rx="12" fill="url(#nd)" stroke="${c}" stroke-width="${last?2:1.5}" class="nb" data-sw="${last?2:1.5}"/>`;
+    g+=`<rect x="${x-bw/2+1}" y="${y-bh/2+1}" width="${bw-2}" height="3" rx="1.5" fill="${c}" opacity=".7"/>`;
+    g+=`<text x="${x}" y="${y-2}" text-anchor="middle">${n[0]}</text><text class="sub" x="${x}" y="${y+16}" text-anchor="middle">${n[1]}</text>`;
+    if(vert&&!last)g+=`<text class="sub" x="${x-bw/2-14}" y="${y+4}" text-anchor="end">${['source','détection','transport','parsing','stockage','visualisation'][i]}</text>`;
+  });
+  // alert flag
+  const k=pts[pts.length-1];
+  // analyst laptop watching Kibana
+  {const lw=vert?60:76,lh=lw*0.62;
+   const lx=vert?Math.max(16+lw/2,k[0]-bw/2-24-lw/2):k[0],ly=vert?k[1]-lh/2-4:ay-lh/2+6;
+   const cx=lx-lw/2,cy=ly;
+   g+=vert?`<path d="M${lx+lw/2+8} ${k[1]} H${k[0]-bw/2}" stroke="#4fd8e0" stroke-width="2" stroke-dasharray="4 5" class="atk"/>`:`<path d="M${lx} ${cy+lh+8} V${k[1]-bh/2}" stroke="#4fd8e0" stroke-width="2" stroke-dasharray="4 5" class="atk"/>`;
+   g+=`<rect x="${cx}" y="${cy}" width="${lw}" height="${lh}" rx="5" fill="#122229" stroke="#4fd8e0" stroke-width="2"/>`;
+   g+=`<rect x="${cx+5}" y="${cy+5}" width="${lw-10}" height="${lh-10}" rx="2" fill="#0a1216"/>`;
+   const bars=[0.5,0.8,0.35,0.95,0.6];
+   bars.forEach((v,j)=>{const bw2=(lw-18)/bars.length;const bh2=(lh-16)*v;g+=`<rect x="${cx+8+j*bw2}" y="${cy+lh-8-bh2}" width="${bw2-3}" height="${bh2}" fill="${j===3?'#ff3347':'#4fd8e0'}" opacity=".85"/>`});
+   g+=`<path d="M${cx-8} ${cy+lh+2} H${cx+lw+8} L${cx+lw+2} ${cy+lh+8} H${cx-2} Z" fill="#1e343d" stroke="#4fd8e0" stroke-width="1.5"/>`;
+   g+=vert?`<text class="sub" x="${lx}" y="${cy+lh+26}" text-anchor="middle">Analyste</text>`:`<text class="sub" x="${cx-14}" y="${cy+lh/2+4}" text-anchor="end">Analyste SOC</text>`;}
+  if(!vert){g+=`<g class="alrt"><rect x="${k[0]-bw/2}" y="${k[1]+bh/2+18}" width="${bw}" height="34" rx="8" fill="#45141b" stroke="#ff3347"/><text x="${k[0]}" y="${k[1]+bh/2+40}" text-anchor="middle" fill="#ff3347">niveau 10</text></g>`;
+    g+=`<text class="sub" x="${pts[1][0]}" y="${pts[1][1]+bh/2+40}" text-anchor="middle">règle sshd</text><text class="sub" x="${pts[1][0]}" y="${pts[1][1]+bh/2+58}" text-anchor="middle">brute force</text>`;}
+  g+='<circle id="halo" r="14" fill="#4fd8e0" opacity=".25"/><circle id="tok" r="7" fill="#4fd8e0" stroke="#0a1216" stroke-width="3"/>';
+  s.innerHTML=g;tok=s.querySelector('#tok');halo=s.querySelector('#halo');nbs=[...s.querySelectorAll('.nb')];alrt=s.querySelector('.alrt');
+  if(reduce&&halo)halo.remove();
+  if(reduce&&tok){const p=pts[3];tok.setAttribute('cx',p[0]);tok.setAttribute('cy',p[1]-(vert?0:bh/2+14))}
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+const tick=now=>{
+  if(tok&&pts.length){
+    const vert=s.clientWidth<600,bh=vert?52:64;
+    const T=5600,f=((now-t0)%T)/T,seg=f*(pts.length-1),i=Math.min(Math.floor(seg),pts.length-2),u=seg-i;
+    const a=pts[i],b=pts[i+1];
+    let x=a[0]+(b[0]-a[0])*u,y=a[1]+(b[1]-a[1])*u;
+    if(!vert)y-=bh/2+14;else x-=0;
+    tok.setAttribute('cx',x.toFixed(1));tok.setAttribute('cy',y.toFixed(1));
+    const col=f>0.9?'#ff3347':'#4fd8e0';
+    tok.setAttribute('fill',col);
+    if(halo){halo.setAttribute('cx',x.toFixed(1));halo.setAttribute('cy',y.toFixed(1));halo.setAttribute('fill',col);halo.setAttribute('r',(12+4*Math.sin(now/120)).toFixed(1))}
+    const act=u>0.8?i+1:(u<0.2?i:-1);
+    nbs.forEach((n,j)=>n.setAttribute('stroke-width',j===act?3.5:n.dataset.sw));
+    if(alrt)alrt.setAttribute('opacity',f>0.9?(0.55+0.45*Math.sin(now/60)).toFixed(2):'1');
+  }
+  requestAnimationFrame(tick);
+};
+if(!reduce)requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
